@@ -1,0 +1,10 @@
+.venv/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+exp1-data/
+runs/
+.env
+.env.*
+!.env.example

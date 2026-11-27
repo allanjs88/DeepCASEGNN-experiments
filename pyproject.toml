@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=78"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepcase-phase3-simple"
+version = "0.1.0"
+description = "Simple Phase 3 GRU and GraphSAGE training and validation example"
+readme = "README.md"
+requires-python = ">=3.12"
+# Direct dependencies from the working Phase 3 environment.
+# The public torch version also accepts the matching +cpu build.
+dependencies = [
+    "numpy==2.5.5",
+    "torch==2.15.0",
+    "torch-geometric==2.8.1",
+    "scikit-learn==1.9.1",
+    "threadpoolctl==3.8.0",
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib==3.11.1"]
+
+[tool.setuptools]
+py-modules = ["main", "deepcase", "context_builder", "interpreter", "data"]
+
+packages = ["graph_generation"]
+
+[tool.setuptools.package-data]
+graph_generation = ["phase3_filter.c"]
