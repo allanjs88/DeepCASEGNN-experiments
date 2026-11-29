@@ -9,6 +9,11 @@
 #include <errno.h>
 #include <limits.h>
 
+/* Input: CSV file with 9 fields, first is timestamp, last is event type.
+ * Output: TSV file with physical input ID, then the original CSV row.
+ * The first line of output is a comment with counts of scanned, remote LogOns,
+ * emitted rows, and malformed rows.
+ */
 int main(int argc, char **argv) {
     if (argc != 3) return 2;
     FILE *ranges = fopen(argv[2], "r"), *input = fopen(argv[1], "r");

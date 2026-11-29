@@ -22,9 +22,8 @@ dependencies = [
 plots = ["matplotlib==3.11.1"]
 
 [tool.setuptools]
-py-modules = ["main", "deepcase", "context_builder", "interpreter", "data"]
-
-packages = ["graph_generation"]
+packages = ["deepcase", "deepcase.graph_generation", "deepcase.test_validation"]
+package-dir = {"deepcase" = "."}
 
 [tool.setuptools.package-data]
-graph_generation = ["phase3_filter.c"]
+"deepcase.graph_generation" = ["phase3_filter.c"]

@@ -6,10 +6,11 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from data import load_data
-from deepcase import DeepCASE
-from interpreter import Interpreter
 from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
+
+from deepcase.data import load_data
+from deepcase.interpreter import Interpreter
+from deepcase.model import DeepCASE
 
 ROOT = Path(__file__).resolve().parent
 

@@ -5,9 +5,10 @@ import random
 
 import numpy as np
 import torch
-from context_builder import ContextBuilder
 from torch.nn import functional as F
 from torch_geometric.loader import DataLoader
+
+from deepcase.context_builder import ContextBuilder
 
 
 def score(network, dataset, batch_size):

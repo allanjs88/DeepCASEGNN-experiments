@@ -18,7 +18,7 @@ from .graph_builder import RollingGraph
 
 ROOT = Path(__file__).resolve().parent
 EXPERIMENT = ROOT.parent
-DATA = EXPERIMENT.parent.parent / "DeepCASE/example/data/lanl"
+DATA = EXPERIMENT.parent.parent.parent / "DeepCASE/example/data/lanl"
 EXP1_DATA = EXPERIMENT / "exp1-data"
 
 
@@ -39,9 +39,12 @@ def build_cache(
     redteam_path=DATA / "redteam.txt",
     development_end=1072594,
 ):
+    # Build a cache of causal graphs for training and validation, using the native filter to scan the raw LANL auth events.
     output = Path(output)
     if not 0 < fit_end < split_time <= development_end:
         raise ValueError("Require 0 < fit_end < split_time <= development_end")
+
+    # Validate the sample limits and output directory.
     if min(fit_limit, calibration_limit) < 1:
         raise ValueError("Sample limits must be positive")
     # Refuse any existing directory, including the cache used by running training.
@@ -290,7 +293,9 @@ if __name__ == "__main__":
         default=EXP1_DATA / "vocabulary.json",
     )
     args = parser.parse_args()
+    # Limit PyTorch to 2 threads to avoid oversubscription when training with multiple GPUs.
     torch.set_num_threads(2)
+
     cache = build_cache(
         args.output.resolve(),
         auth=args.auth,

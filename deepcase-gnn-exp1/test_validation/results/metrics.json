@@ -1,0 +1,29 @@
+{
+  "events": 8539,
+  "tp": 304,
+  "fp": 201,
+  "fn": 46,
+  "tn": 7988,
+  "precision": 0.601980198019802,
+  "recall": 0.8685714285714285,
+  "f1": 0.7111111111111111,
+  "false_alert_rate": 0.024545121504457198,
+  "threshold": 8.916759490966797,
+  "development_end": 1072594,
+  "model_sha256": "468f17623386bb92aa35b24de8345e88e6a1760abc41140121e92527e092ea01",
+  "interpreter_sha256": "79105eaf4579e05dcd730577a974e74a78b7af9aed547ec97a092b51553fd28f",
+  "event_list_sha256": "ef87768898f6bc91d26573b2361aec809fdb9545c23c277e641b208164fbbf38",
+  "redteam_sha256": "6bbc0c7dff64e476efb08fef260822b058fd09d44d17ec488a16e80474d1e532",
+  "evaluator_sha256": "44cbe826172a2ae4255386d31c1b93b485ff910967500b4b6c643e5da7da2980",
+  "graph_builder_sha256": "926c9b8403901017c7eec4755631a23c3e1df17ecb7328fcd218aa3a9432098e",
+  "auth_path": "/home/allanmurillo/Documents/src/deepcase/DeepCASE-GNN/DeepCASE/example/data/lanl/auth.txt",
+  "auth_size": 73413019178,
+  "auth_mtime_ns": 1431361494000000000,
+  "scan": {
+    "physical_rows": 1051430459,
+    "remote_logons": 369569626,
+    "emitted_rows": 141800777,
+    "malformed_rows": 0
+  },
+  "model_directory": "/home/allanmurillo/Documents/src/deepcase/DeepCASE-GNN/Tests/deepcase-test-exp1/runs/epochs30"
+}

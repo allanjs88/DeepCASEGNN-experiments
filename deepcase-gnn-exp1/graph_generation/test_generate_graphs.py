@@ -8,7 +8,7 @@ from pathlib import Path
 
 import torch
 
-from data import load_data
+from deepcase.data import load_data
 
 from .generate_graphs import build_cache
 
