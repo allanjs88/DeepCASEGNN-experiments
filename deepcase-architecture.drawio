@@ -1,0 +1,463 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram id="page1" name="01  System architecture — SOC feedback loop">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="01  System architecture — SOC feedback loop" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=30;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="25" width="1480" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Target: semi-supervised security classification through analyst-reviewed clusters. The current web/API path only reads saved artifacts." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=17;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="80" width="1480" height="55" />
+        </mxCell>
+        <mxCell id="legend" value="SOLID / blue, green, purple: existing implementation     |     DASHED / amber: proposed integration or workflow" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=15;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="920" width="1480" height="35" />
+        </mxCell>
+        <mxCell id="soc" value="SOC analyst&#10;Review evidence and tag clusters" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eafa;strokeColor=#8962b0;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="200" width="300" height="115" />
+        </mxCell>
+        <mxCell id="web" value="WEB · React / TypeScript&#10;Cluster list, event details,&#10;attention and graph explorer" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="200" width="300" height="115" />
+        </mxCell>
+        <mxCell id="api" value="API · FastAPI&#10;GET clusters, members and graphs&#10;Reads exported files" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="200" width="300" height="115" />
+        </mxCell>
+        <mxCell id="exports" value="Run artifacts&#10;clusters.csv / clusters.json&#10;attention.npz / graph_views.json" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="200" width="280" height="115" />
+        </mxCell>
+        <mxCell id="data" value="Historical event data&#10;Preprocessing → causal graph cache" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="500" width="300" height="115" />
+        </mxCell>
+        <mxCell id="core" value="DeepCASE hybrid core&#10;Train context builder&#10;Optimize attention → DBSCAN" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="500" width="300" height="115" />
+        </mxCell>
+        <mxCell id="labels" value="PROPOSED · Label persistence&#10;Cluster + run ID, analyst, tag, time&#10;Benign / malicious / uncertain" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="500" width="300" height="115" />
+        </mxCell>
+        <mxCell id="release" value="PROPOSED · Model release&#10;Weights + vocabulary + preprocessing&#10;Scored reference contexts + labels" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="500" width="280" height="115" />
+        </mxCell>
+        <mxCell id="e13" value="review" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="soc" target="web">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e14" value="JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="api" target="web">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="read" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="exports" target="api">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="graph cache" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="data" target="core">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="export" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="core" target="exports">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="610" y="440" />
+              <mxPoint x="1400" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="submit tags via future API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="web" target="labels">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="feedback / refresh scoring" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="labels" target="core">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="validated version" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="core" target="release">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="610" y="710" />
+              <mxPoint x="1400" y="710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Planned additions: tag controls and write API, durable analyst labels, interpreter scoring, model versioning and daily inference.&#10;SOC labels provide the supervision for security decisions; event-category prediction is trained from the observed events." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=18;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="790" width="1480" height="90" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page2" name="02  Internal — data preprocessing">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="02  Internal — data preprocessing" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=30;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="25" width="1480" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="From chronological authentication events to reusable causal graph datasets. Graph generation lives in deepcase-gnn-exp1; the hybrid core reads its cache." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=17;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="80" width="1480" height="55" />
+        </mxCell>
+        <mxCell id="legend" value="SOLID / blue, green, purple: existing implementation     |     DASHED / amber: proposed integration or workflow" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=15;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="920" width="1480" height="35" />
+        </mxCell>
+        <mxCell id="raw" value="Raw authentication events&#10;Timestamp, hosts, user and result&#10;Preserve original event identifiers" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="190" width="300" height="115" />
+        </mxCell>
+        <mxCell id="clean" value="Parse and order events&#10;Normalize event categories&#10;Separate evaluation annotations" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="190" width="300" height="115" />
+        </mxCell>
+        <mxCell id="vocab" value="Encode event categories&#10;Consistent token vocabulary&#10;Token 0 reserved for padding" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="190" width="300" height="115" />
+        </mxCell>
+        <mxCell id="window" value="RollingGraph · rolling history&#10;Expire events outside 300 seconds&#10;Track host histories and host pairs" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="190" width="280" height="115" />
+        </mxCell>
+        <mxCell id="snapshot" value="Snapshot each target event&#10;Build graph BEFORE adding target&#10;Then update history for next event" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="440" width="280" height="115" />
+        </mxCell>
+        <mxCell id="features" value="Graph tensors&#10;Host sequences and 4 node features&#10;Historical edges + 4 target-pair stats" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="cache" value="Persist graphs.pt cache&#10;Fit / calibration / test graphs&#10;Records and token vocabulary" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="dataset" value="Hybrid GraphDataset · data.py&#10;Crop to latest 10 tokens per host&#10;Preserve right padding and lengths" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="output" value="Output to context builder&#10;Batched graph tensors&#10;Observed target category y" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="690" width="300" height="115" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="raw" target="clean">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="clean" target="vocab">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="vocab" target="window">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="window" target="snapshot">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="snapshot" target="features">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="features" target="cache">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="cache" target="dataset">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="dataset" target="output">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Causality: target events are excluded from their own historical inputs.&#10;Graph nodes represent hosts; directed edges represent prior connections.&#10;Red Team annotations are joined for evaluation / display, not context training.&#10;The hybrid loader reads the existing cache; it does not rescan raw logs." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=18;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="690" width="1080" height="150" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page3" name="03  Internal — context builder">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="03  Internal — context builder" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=30;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="25" width="1480" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="HybridContextBuilder: temporal host encoding + graph message passing + original DeepCASE attention and event decoders." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=17;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="80" width="1480" height="55" />
+        </mxCell>
+        <mxCell id="legend" value="SOLID / blue, green, purple: existing implementation     |     DASHED / amber: proposed integration or workflow" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=15;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="920" width="1480" height="35" />
+        </mxCell>
+        <mxCell id="input" value="Graph input&#10;Host tokens, lengths and node features&#10;Edges, target host pair and pair stats" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="190" width="300" height="115" />
+        </mxCell>
+        <mxCell id="gru" value="Embedding → GRU per host&#10;Pack non-padding sequence lengths&#10;Produce temporal host representation" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="190" width="300" height="115" />
+        </mxCell>
+        <mxCell id="node" value="Node projection&#10;Temporal state + 4 node features&#10;Linear projection → ReLU" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="190" width="300" height="115" />
+        </mxCell>
+        <mxCell id="sage" value="GraphSAGE · 2 layers&#10;Mean neighbor aggregation&#10;ReLU + dropout" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="190" width="280" height="115" />
+        </mxCell>
+        <mxCell id="pair" value="Target-pair projection&#10;Source + destination embeddings&#10;+ 4 pair stats → tanh hidden state" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="440" width="280" height="115" />
+        </mxCell>
+        <mxCell id="attention" value="Original attention decoder&#10;Graph-informed hidden initialization&#10;Weights over source history positions" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eafa;strokeColor=#8962b0;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="decoder" value="Original event decoder&#10;Attention-weighted one-hot tokens&#10;Log probabilities of event categories" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eafa;strokeColor=#8962b0;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="loss" value="Training objective · NLL&#10;Compare to observed target category&#10;Backpropagate through hybrid model" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="weights" value="Saved checkpoint · model.pt&#10;Best calibration epoch&#10;Hybrid weights and vocabulary" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="690" width="300" height="115" />
+        </mxCell>
+        <mxCell id="handoff" value="Interpreter interface&#10;Source tokens + initial attention&#10;Event decoder for attention query" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="690" width="300" height="115" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="input" target="gru">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="gru" target="node">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="node" target="sage">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="sage" target="pair">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="pair" target="attention">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="attention" target="decoder">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="decoder" target="loss">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="loss" target="weights">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="attention" target="handoff">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Predicts event categories.&#10;Security labels come later from SOC-reviewed interpreter references." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=18;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="700" width="340" height="130" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page4" name="04  Internal — interpreter">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="04  Internal — interpreter" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=30;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="25" width="1480" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="GraphInterpreter adapts graph IDs to the original DeepCASE vectorization and category-specific DBSCAN implementation." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=17;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="80" width="1480" height="55" />
+        </mxCell>
+        <mxCell id="legend" value="SOLID / blue, green, purple: existing implementation     |     DASHED / amber: proposed integration or workflow" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=15;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="920" width="1480" height="35" />
+        </mxCell>
+        <mxCell id="input" value="Inputs&#10;Trained context builder + graph IDs&#10;Observed target event categories" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="190" width="300" height="115" />
+        </mxCell>
+        <mxCell id="query" value="Optimize attention for each graph&#10;Adam query; neural weights frozen&#10;Keep only confidence improvements" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="190" width="300" height="115" />
+        </mxCell>
+        <mxCell id="filter" value="Confidence filter&#10;Observed-category probability ≥ 0.2&#10;Lower confidence → unclustered (-1)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="190" width="300" height="115" />
+        </mxCell>
+        <mxCell id="vector" value="Original vectorize()&#10;Sum attention by event-token ID&#10;Retain padding; round to 4 decimals" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eafa;strokeColor=#8962b0;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="190" width="280" height="115" />
+        </mxCell>
+        <mxCell id="cluster" value="Original category-wise DBSCAN&#10;L1 distance; eps=0.1&#10;min_samples=5; noise → -1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eafa;strokeColor=#8962b0;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="440" width="280" height="115" />
+        </mxCell>
+        <mxCell id="export" value="Export cluster evidence&#10;IDs, members, confidence, attention&#10;CSV / JSON / NPZ + graph views" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="review" value="SOC reviews clusters in UI&#10;Inspect members and context&#10;PROPOSED: persist analyst tags" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="score" value="PROPOSED · Scored references&#10;Associate reviewed security labels&#10;Track run ID and uncertain groups" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="predict" value="PROPOSED · Later-event classification&#10;Match attended contexts to references&#10;Return reviewed label or unknown" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="690" width="300" height="115" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="input" target="query">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="query" target="filter">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="filter" target="vector">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="vector" target="cluster">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="cluster" target="export">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="export" target="review">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="review" target="score">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="score" target="predict">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Clusters use attention-weighted event-token vectors, not raw GNN embeddings.&#10;Graph IDs preserve distinct graph contexts even when histories are identical.&#10;Cluster -1 combines low confidence and DBSCAN noise; it is not an attack label.&#10;Manual scoring and later-event prediction are not wired into the current pipeline." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=18;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="690" width="1080" height="150" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page5" name="05  Training, SOC labeling and retraining">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="05  Training, SOC labeling and retraining" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=30;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="25" width="1480" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Existing self-supervised context learning + unsupervised clustering → proposed SOC supervision and release loop." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=17;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="80" width="1480" height="55" />
+        </mxCell>
+        <mxCell id="legend" value="SOLID / blue, green, purple: existing implementation     |     DASHED / amber: proposed integration or workflow" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=15;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="920" width="1480" height="35" />
+        </mxCell>
+        <mxCell id="raw" value="1 · Preprocess historical events&#10;Parse, order by time, encode categories&#10;Keep evaluation labels separate" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="180" width="300" height="115" />
+        </mxCell>
+        <mxCell id="graphs" value="2 · Build causal host graphs&#10;Prior 300 seconds; ≤10 history tokens&#10;Snapshot before adding target event" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#39845c;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="180" width="300" height="115" />
+        </mxCell>
+        <mxCell id="train" value="3 · Train context builder&#10;GRU → GraphSAGE → attention&#10;NLL target-category prediction" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="180" width="300" height="115" />
+        </mxCell>
+        <mxCell id="select" value="4 · Select checkpoint&#10;Separate calibration graphs&#10;Best epoch; early stopping" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="180" width="280" height="115" />
+        </mxCell>
+        <mxCell id="interp" value="5 · Run interpreter&#10;Optimize attention → confidence filter&#10;Token vectors → DBSCAN clusters" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#4775b5;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="440" width="280" height="115" />
+        </mxCell>
+        <mxCell id="review" value="6 · SOC review in UI&#10;Inspect members, context and graph&#10;PROPOSED: persist cluster tags" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="class" value="7 · Build classification reference&#10;Score reviewed contexts / clusters&#10;Uncertain or mixed groups → review" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="validate" value="8 · Validate and release&#10;Later held-out events; reviewed labels&#10;Version model + interpreter + schema" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="feedback" value="9 · Feedback and drift review&#10;New events, corrected tags, unknowns&#10;Accumulate reviewed examples" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="700" width="300" height="115" />
+        </mxCell>
+        <mxCell id="retrain" value="10 · Retrain / refresh when needed&#10;Refresh scores after label corrections&#10;Retrain context builder for data drift" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="700" width="300" height="115" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="raw" target="graphs">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="graphs" target="train">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="train" target="select">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#61758d;" edge="1" parent="1" source="select" target="interp">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="interp" target="review">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="review" target="class">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="class" target="validate">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="validate" target="feedback">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="feedback" target="retrain">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e24" value="new training cycle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="retrain" target="train">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="810" y="758" />
+              <mxPoint x="810" y="360" />
+              <mxPoint x="1010" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Each retraining run may create different cluster IDs.&#10;Reconcile labels and send changed / mixed clusters for SOC review.&#10;Red Team matches are evaluation overlays, not automatic benign labels." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=18;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="710" width="680" height="120" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page6" name="06  Daily event classification — proposed workflow">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="06  Daily event classification — proposed workflow" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=30;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="25" width="1480" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Target operational workflow. Reuses the trained hybrid encoder; the current API does not execute inference or persist analyst labels." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=17;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="80" width="1480" height="55" />
+        </mxCell>
+        <mxCell id="legend" value="SOLID / blue, green, purple: existing implementation     |     DASHED / amber: proposed integration or workflow" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=15;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="920" width="1480" height="35" />
+        </mxCell>
+        <mxCell id="events" value="1 · Receive daily event batch&#10;Parse and order chronologically&#10;Carry prior-window history across days" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="180" width="300" height="115" />
+        </mxCell>
+        <mxCell id="prep" value="2 · Apply released preprocessing&#10;Same vocabulary and feature schema&#10;Unseen / invalid inputs → review policy" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="180" width="300" height="115" />
+        </mxCell>
+        <mxCell id="graph" value="3 · Convert events to host graphs&#10;One causal snapshot per target event&#10;300-second history; target excluded" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="180" width="300" height="115" />
+        </mxCell>
+        <mxCell id="load" value="4 · Load approved model release&#10;Weights, vocabulary and thresholds&#10;Labeled reference contexts / scoring" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="180" width="280" height="115" />
+        </mxCell>
+        <mxCell id="infer" value="5 · Context builder inference&#10;GRU + GraphSAGE + attention&#10;Optimize attention for observed event" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="440" width="280" height="115" />
+        </mxCell>
+        <mxCell id="match" value="6 · Interpreter assignment&#10;Vectorize attended context&#10;Match scored reference by category" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="decision" value="7 · Security classification&#10;Supported match → reviewed label&#10;Unmatched / low confidence → unknown" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="results" value="8 · Persist and display results&#10;Event, decision, evidence, model version&#10;API → web → SOC investigation" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="440" width="300" height="115" />
+        </mxCell>
+        <mxCell id="soc" value="9 · SOC reviews uncertain events&#10;Investigate, correct labels&#10;Review new candidate clusters" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="700" width="300" height="115" />
+        </mxCell>
+        <mxCell id="loop" value="10 · Feed training workflow&#10;Persist feedback and refresh scoring&#10;Validate retrained versions before use" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#c28b34;strokeWidth=2;fontColor=#24344b;fontSize=18;spacing=15;arcSize=12;dashed=1;dashPattern=7 4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="700" width="300" height="115" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="events" target="prep">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="prep" target="graph">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="graph" target="load">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="load" target="infer">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="infer" target="match">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="match" target="decision">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="decision" target="results">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="results" target="soc">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;strokeColor=#c28b34;dashed=1;" edge="1" parent="1" source="soc" target="loop">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Daily inference uses a fixed approved model and scored references.&#10;Unknown events remain unknown until sufficient evidence or SOC review.&#10;Do not interpret cluster IDs or event-category probabilities as attack labels." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=18;fontColor=#24344b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="860" y="710" width="680" height="130" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
